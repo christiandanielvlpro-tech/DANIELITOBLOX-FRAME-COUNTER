@@ -1,7 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
-#include <fmt/format.h>
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <string>
@@ -21,6 +21,14 @@ struct ColorWindowState {
 
 static ColorWindowState g_state;
 
+static std::string formatFramesText(uint64_t frames) {
+    return std::to_string(frames) + " Frames";
+}
+
+static std::string formatShortFrames(uint64_t frames) {
+    return std::to_string(frames) + "f";
+}
+
 static ccColor3B colorForFrames(uint64_t frames, std::string& outTag) {
     if (frames == 1) {
         outTag = "Frame Perfect (1f)";
@@ -31,7 +39,7 @@ static ccColor3B colorForFrames(uint64_t frames, std::string& outTag) {
         return {255, 140, 0}; // Naranja
     }
     if (frames == 3 || frames == 4) {
-        outTag = fmt::format("{} Frames", frames);
+        outTag = formatFramesText(frames);
         return {255, 225, 40}; // Amarillo
     }
     if (frames == 5) {
@@ -39,15 +47,15 @@ static ccColor3B colorForFrames(uint64_t frames, std::string& outTag) {
         return {60, 235, 90}; // Verde
     }
     if (frames == 6 || frames == 7) {
-        outTag = fmt::format("{} Frames", frames);
+        outTag = formatFramesText(frames);
         return {65, 165, 255}; // Azul
     }
     if (frames == 8 || frames == 9) {
-        outTag = fmt::format("{} Frames", frames);
+        outTag = formatFramesText(frames);
         return {175, 85, 255}; // Morado
     }
 
-    outTag = fmt::format("{} Frames", frames);
+    outTag = formatFramesText(frames);
     return {230, 230, 230};
 }
 
@@ -61,7 +69,7 @@ static uint64_t secondsToFramesAtFps(double seconds, int fps) {
 static int getTargetFps() {
     auto mod = Mod::get();
     if (mod && mod->hasSetting("target-fps")) {
-        return std::max(1, mod->getSettingValue<int64_t>("target-fps"));
+        return std::max<int64_t>(1, mod->getSettingValue<int64_t>("target-fps"));
     }
     return 60;
 }
@@ -141,7 +149,7 @@ class $modify(ColorClickPlayLayer, PlayLayer) {
         std::string ignoredTag;
         ccColor3B newColor = colorForFrames(displayFrames, ignoredTag);
 
-        m_fields->m_label->setString(fmt::format("{}f", displayFrames).c_str());
+        m_fields->m_label->setString(formatShortFrames(displayFrames).c_str());
         m_fields->m_label->setColor(newColor);
     }
 
