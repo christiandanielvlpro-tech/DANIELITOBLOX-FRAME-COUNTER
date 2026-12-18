@@ -1,0 +1,46 @@
+{
+	"geode": "4.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "daniel.color-click-window",
+	"name": "Color Click Window",
+	"version": "v1.0.0",
+	"developer": "Daniel",
+	"description": "Muestra textos de colores segun los frames del click: Rojo (1f), Naranja (2f), Amarillo (3-4f), Verde (5f), Azul (6-7f) y Morado (8-9f).",
+	"settings": {
+		"enabled": {
+			"type": "bool",
+			"name": "Habilitar Mod",
+			"description": "Muestra u oculta el indicador de colores por frames.",
+			"default": true
+		},
+		"target-fps": {
+			"type": "int",
+			"name": "FPS de Referencia",
+			"description": "FPS base para calcular el margen en frames (ej. 60).",
+			"default": 60,
+			"min": 30,
+			"max": 480
+		},
+		"font-scale": {
+			"type": "float",
+			"name": "Tamano del Texto",
+			"description": "Ajusta la escala del texto en pantalla.",
+			"default": 0.45,
+			"min": 0.2,
+			"max": 1.2
+		},
+		"opacity": {
+			"type": "int",
+			"name": "Opacidad",
+			"description": "Opacidad del texto (0 - 255).",
+			"default": 230,
+			"min": 0,
+			"max": 255
+		}
+	}
+}
